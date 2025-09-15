@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Stitch & Stone Design System - Warm, rustic boutique aesthetic */
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Brand Colors - Inspired by rustic barn and earthy tones */
+    --background: 45 20% 97%;
+    --foreground: 25 15% 15%;
+    
+    --card: 45 25% 98%;
+    --card-foreground: 25 15% 15%;
+    
+    --popover: 45 25% 98%;
+    --popover-foreground: 25 15% 15%;
+    
+    /* Primary - Rich terracotta/barn red */
+    --primary: 15 65% 55%;
+    --primary-foreground: 45 20% 97%;
+    
+    /* Secondary - Warm cream */
+    --secondary: 45 30% 92%;
+    --secondary-foreground: 25 15% 15%;
+    
+    /* Muted - Soft beige */
+    --muted: 40 25% 90%;
+    --muted-foreground: 25 10% 45%;
+    
+    /* Accent - Sage green */
+    --accent: 85 25% 65%;
+    --accent-foreground: 25 15% 15%;
+    
+    /* Success - Deep forest */
+    --success: 125 40% 35%;
+    --success-foreground: 45 20% 97%;
+    
+    /* Destructive - Muted red */
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 45 20% 97%;
+    
+    /* Borders and inputs */
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 15 65% 55%;
+    
+    /* Radius */
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode with warm undertones */
+    --background: 25 15% 8%;
+    --foreground: 45 20% 95%;
+    
+    --card: 25 15% 10%;
+    --card-foreground: 45 20% 95%;
+    
+    --popover: 25 15% 10%;
+    --popover-foreground: 45 20% 95%;
+    
+    --primary: 15 65% 65%;
+    --primary-foreground: 25 15% 8%;
+    
+    --secondary: 25 15% 15%;
+    --secondary-foreground: 45 20% 95%;
+    
+    --muted: 25 10% 18%;
+    --muted-foreground: 40 15% 65%;
+    
+    --accent: 85 25% 55%;
+    --accent-foreground: 25 15% 8%;
+    
+    --success: 125 40% 45%;
+    --success-foreground: 45 20% 95%;
+    
+    --destructive: 0 60% 60%;
+    --destructive-foreground: 25 15% 8%;
+    
+    --border: 25 10% 20%;
+    --input: 25 10% 20%;
+    --ring: 15 65% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Custom button variants */
+  .btn-hero {
+    @apply bg-primary text-primary-foreground hover:opacity-90 transition-all duration-300 shadow-medium hover:shadow-strong;
+  }
+  
+  .btn-outline-warm {
+    @apply border-2 border-primary text-primary bg-transparent hover:bg-primary hover:text-primary-foreground transition-all duration-300;
+  }
+  
+  /* Card variants */
+  .card-product {
+    @apply bg-card rounded-lg shadow-soft hover:shadow-medium transition-all duration-300 overflow-hidden;
+  }
+  
+  .card-collection {
+    @apply bg-gradient-to-br from-card to-secondary rounded-xl shadow-medium hover:shadow-strong transition-all duration-500 overflow-hidden;
+  }
+  
+  /* Text variants */
+  .text-brand {
+    @apply font-script text-primary;
+  }
+  
+  .text-hero {
+    @apply text-4xl md:text-6xl font-script text-primary-foreground;
+  }
+  
+  /* Layout utilities */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+@layer utilities {
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
