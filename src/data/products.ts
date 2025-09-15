@@ -1,5 +1,6 @@
 export interface Product {
   id: string;
+  slug: string;
   name: string;
   price: number;
   originalPrice?: number;
@@ -20,11 +21,22 @@ export interface Product {
   stockCount: number;
 }
 
+// Helper function to create URL-friendly slugs
+const createSlug = (name: string): string => {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '') // Remove special characters except spaces and hyphens
+    .replace(/\s+/g, '-') // Replace spaces with hyphens
+    .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
+    .trim();
+};
+
 // Real Stitch & Stone product data with authentic photos and gallery images
 export const products: Product[] = [
   // OUTERWEAR COLLECTION - 11 products
   {
     id: "1",
+    slug: createSlug("Kara Quilted Jacket"),
     name: "Kara Quilted Jacket",
     price: 81.00,
     image: "/src/assets/products/kara-quilted-jacket.jpg",
@@ -54,6 +66,7 @@ export const products: Product[] = [
   },
   {
     id: "2", 
+    slug: createSlug("Nessa Jacket"),
     name: "Nessa Jacket",
     price: 88.00,
     image: "/src/assets/products/nessa-jacket.jpg",
@@ -83,6 +96,7 @@ export const products: Product[] = [
   },
   {
     id: "3",
+    slug: createSlug("Zoe Poncho Sweater"),
     name: "Zoe Poncho Sweater", 
     price: 59.00,
     image: "/src/assets/products/zoe-poncho-sweater.jpg",
@@ -112,6 +126,7 @@ export const products: Product[] = [
   },
   {
     id: "4",
+    slug: createSlug("Izzy Trench Coat"),
     name: "Izzy Trench Coat",
     price: 103.00,
     image: "/src/assets/products/izzy-trench-coat.jpg", 
@@ -141,6 +156,7 @@ export const products: Product[] = [
   },
   {
     id: "5",
+    slug: createSlug("Stars & Moon Denim Jacket"),
     name: "Stars & Moon Denim Jacket",
     price: 88.00,
     image: "/src/assets/products/stars-moon-denim-jacket.jpg",
@@ -170,6 +186,7 @@ export const products: Product[] = [
   },
   {
     id: "6",
+    slug: createSlug("Amelia Denim Jacket"),
     name: "Amelia Denim Jacket",
     price: 73.00,
     image: "/src/assets/products/amelia-denim-jacket.jpg",
@@ -199,6 +216,7 @@ export const products: Product[] = [
   },
   {
     id: "7",
+    slug: createSlug("Sophia Jacket"),
     name: "Sophia Jacket",
     price: 103.00,
     image: "/src/assets/products/sophia-jacket.jpg",
@@ -228,6 +246,7 @@ export const products: Product[] = [
   },
   {
     id: "8",
+    slug: createSlug("Poppy Quarter Zip"),
     name: "Poppy Quarter Zip",
     price: 81.00,
     image: "/src/assets/products/poppy-quarter-zip.jpg",
@@ -257,6 +276,7 @@ export const products: Product[] = [
   },
   {
     id: "9",
+    slug: createSlug("Cameron Jacket"),
     name: "Cameron Jacket", 
     price: 73.00,
     image: "/src/assets/products/cameron-jacket.jpg",
@@ -286,6 +306,7 @@ export const products: Product[] = [
   },
   {
     id: "10",
+    slug: createSlug("Stella Duster"),
     name: "Stella Duster",
     price: 103.00,
     image: "/src/assets/products/stella-duster.jpg",
@@ -315,6 +336,7 @@ export const products: Product[] = [
   },
   {
     id: "11",
+    slug: createSlug("Janet Leopard Jacket"),
     name: "Janet Leopard Jacket",
     price: 81.00,
     image: "/src/assets/products/janet-leopard-jacket.jpg",
@@ -346,6 +368,7 @@ export const products: Product[] = [
   // DRESSES COLLECTION - 10 products  
   {
     id: "12",
+    slug: createSlug("Lorelei Maxi Dress"),
     name: "Lorelei Maxi Dress",
     price: 88.00,
     image: "/src/assets/products/lorelei-maxi-dress.jpg",
@@ -375,6 +398,7 @@ export const products: Product[] = [
   },
   {
     id: "13", 
+    slug: createSlug("Libby Floral Dress"),
     name: "Libby Floral Dress",
     price: 81.00,
     image: "/src/assets/products/libby-floral-dress.jpg",
@@ -404,6 +428,7 @@ export const products: Product[] = [
   },
   {
     id: "14",
+    slug: createSlug("Arlowe Maxi Dress"),
     name: "Arlowe Maxi Dress",
     price: 88.00, 
     image: "/src/assets/products/arlowe-maxi-dress.jpg",
@@ -433,6 +458,7 @@ export const products: Product[] = [
   },
   {
     id: "15",
+    slug: createSlug("Atlas Suede Mini"),
     name: "Atlas Suede Mini",
     price: 165.00,
     image: "/src/assets/products/atlas-suede-mini.jpg",
@@ -462,6 +488,7 @@ export const products: Product[] = [
   },
   {
     id: "16",
+    slug: createSlug("Olivia Cord Dress"),
     name: "Olivia Cord Dress",
     price: 55.00,
     image: "/src/assets/products/olivia-cord-dress.jpg",
@@ -491,6 +518,7 @@ export const products: Product[] = [
   },
   {
     id: "17",
+    slug: createSlug("Micah Denim Jumpsuit"),
     name: "Micah Denim Jumpsuit",
     price: 88.00,
     image: "/src/assets/products/micah-denim-jumpsuit.jpg",
@@ -520,6 +548,7 @@ export const products: Product[] = [
   },
   {
     id: "18",
+    slug: createSlug("Declan Jumpsuit"),
     name: "Declan Jumpsuit",
     price: 73.00,
     image: "/src/assets/products/declan-jumpsuit.jpg",
@@ -549,6 +578,7 @@ export const products: Product[] = [
   },
   {
     id: "19",
+    slug: createSlug("Jade Midi Dress"),
     name: "Jade Midi Dress",
     price: 73.00,
     image: "/src/assets/products/olivia-cord-dress.jpg", // Using similar image temporarily
@@ -578,6 +608,7 @@ export const products: Product[] = [
   },
   {
     id: "20",
+    slug: createSlug("Samuel Romper"),
     name: "Samuel Romper",
     price: 30.00,
     originalPrice: 59.00,
@@ -608,6 +639,7 @@ export const products: Product[] = [
   },
   {
     id: "21",
+    slug: createSlug("Amber Plaid Dress"),
     name: "Amber Plaid Dress",
     price: 30.00,
     originalPrice: 59.00,
@@ -640,6 +672,7 @@ export const products: Product[] = [
   // SWEATERS COLLECTION - 10 products
   {
     id: "22",
+    slug: createSlug("Home Office Cardi"),
     name: "Home Office Cardi",
     price: 191.00,
     image: "/src/assets/products/home-office-cardi.jpg",
@@ -669,6 +702,7 @@ export const products: Product[] = [
   },
   {
     id: "23",
+    slug: createSlug("Bold Bowery Cuff Sweater"),
     name: "Bold Bowery Cuff Sweater",
     price: 88.00,
     image: "/src/assets/products/bold-bowery-cuff-sweater.jpg",
@@ -698,6 +732,7 @@ export const products: Product[] = [
   },
   {
     id: "24",
+    slug: createSlug("Opal Rollneck Sweater"),
     name: "Opal Rollneck Sweater",
     price: 110.00,
     image: "/src/assets/products/opal-rollneck-sweater.jpg",
@@ -727,6 +762,7 @@ export const products: Product[] = [
   },
   {
     id: "25",
+    slug: createSlug("Corey Crochet Sweater"),
     name: "Corey Crochet Sweater",
     price: 59.00,
     image: "/src/assets/products/corey-crochet-sweater.jpg",
@@ -756,6 +792,7 @@ export const products: Product[] = [
   },
   {
     id: "26",
+    slug: createSlug("Chanelle Cardigan"),
     name: "Chanelle Cardigan",
     price: 88.00,
     image: "/src/assets/products/chanelle-cardigan.jpg",
@@ -785,6 +822,7 @@ export const products: Product[] = [
   },
   {
     id: "27",
+    slug: createSlug("Charlotte Henley"),
     name: "Charlotte Henley",
     price: 55.00,
     image: "/src/assets/products/charlotte-henley.jpg",
@@ -814,6 +852,7 @@ export const products: Product[] = [
   },
   {
     id: "28",
+    slug: createSlug("Take Care Perfect Crew"),
     name: "Take Care Perfect Crew",
     price: 81.00,
     image: "/src/assets/products/take-care-perfect-crew.jpg",
@@ -843,9 +882,10 @@ export const products: Product[] = [
   },
   {
     id: "29",
+    slug: createSlug("Margot Sweater Tee"),
     name: "Margot Sweater Tee",
     price: 110.00,
-    image: "/src/assets/products/opal-rollneck-sweater.jpg", // Using similar image temporarily
+    image: "/src/assets/products/opal-rollneck-sweater.jpg",
     images: [
       "/src/assets/products/opal-rollneck-sweater.jpg",
       "/src/assets/products/opal-rollneck-sweater-2.jpg"
@@ -872,9 +912,10 @@ export const products: Product[] = [
   },
   {
     id: "30",
+    slug: createSlug("Allison Cardigan"),
     name: "Allison Cardigan",
     price: 59.00,
-    image: "/src/assets/products/chanelle-cardigan.jpg", // Using similar image temporarily
+    image: "/src/assets/products/chanelle-cardigan.jpg",
     images: [
       "/src/assets/products/chanelle-cardigan.jpg",
       "/src/assets/products/chanelle-cardigan-2.jpg"
@@ -901,9 +942,10 @@ export const products: Product[] = [
   },
   {
     id: "31",
+    slug: createSlug("Mary Sweater"),
     name: "Mary Sweater",
     price: 73.00,
-    image: "/src/assets/products/bold-bowery-cuff-sweater.jpg", // Using similar image temporarily
+    image: "/src/assets/products/bold-bowery-cuff-sweater.jpg",
     images: [
       "/src/assets/products/bold-bowery-cuff-sweater.jpg",
       "/src/assets/products/bold-bowery-cuff-sweater-2.jpg"
@@ -932,6 +974,7 @@ export const products: Product[] = [
   // ACCESSORIES COLLECTION - 5 products
   {
     id: "32",
+    slug: createSlug("Luxury Leather Handbag"),
     name: "Luxury Leather Handbag",
     price: 195.00,
     image: "/src/assets/products/luxury-leather-handbag.jpg",
@@ -961,6 +1004,7 @@ export const products: Product[] = [
   },
   {
     id: "33",
+    slug: createSlug("Gold Chain Necklace"),
     name: "Gold Chain Necklace",
     price: 89.00,
     image: "/src/assets/products/gold-chain-necklace.jpg",
@@ -990,6 +1034,7 @@ export const products: Product[] = [
   },
   {
     id: "34",
+    slug: createSlug("Cashmere Scarf"),
     name: "Cashmere Scarf",
     price: 135.00,
     image: "/src/assets/products/cashmere-scarf.jpg",
@@ -1019,6 +1064,7 @@ export const products: Product[] = [
   },
   {
     id: "35",
+    slug: createSlug("Classic Leather Belt"),
     name: "Classic Leather Belt",
     price: 75.00,
     image: "/src/assets/products/leather-belt.jpg",
@@ -1048,6 +1094,7 @@ export const products: Product[] = [
   },
   {
     id: "36",
+    slug: createSlug("Wide-Brim Felt Hat"),
     name: "Wide-Brim Felt Hat",
     price: 98.00,
     image: "/src/assets/products/felt-hat.jpg",
@@ -1088,4 +1135,8 @@ export const getFeaturedProducts = (): Product[] => {
 
 export const getProductById = (id: string): Product | undefined => {
   return products.find(product => product.id === id);
+};
+
+export const getProductBySlug = (slug: string): Product | undefined => {
+  return products.find(product => product.slug === slug);
 };

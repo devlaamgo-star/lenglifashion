@@ -40,7 +40,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/collections/:category" element={<Collections />} />
-            <Route path="/products/:id" element={<ProductDetail />} />
+            <Route path="/product/:slug" element={<ProductDetail />} />
             <Route path="/new-arrivals" element={<Collections />} />
             <Route path="/sale" element={<Sale />} />
             <Route path="/cart" element={<Cart />} />

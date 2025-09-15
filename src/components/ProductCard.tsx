@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 
 interface ProductCardProps {
   id: string;
+  slug: string;
   name: string;
   price: number;
   image: string;
@@ -19,6 +20,7 @@ interface ProductCardProps {
 
 export const ProductCard: React.FC<ProductCardProps> = ({
   id,
+  slug,
   name,
   price,
   image,
@@ -67,7 +69,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   };
 
   const handleCardClick = () => {
-    navigate(`/products/${id}`);
+    navigate(`/product/${slug}`);
   };
 
   return (
